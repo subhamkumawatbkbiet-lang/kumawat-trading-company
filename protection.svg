@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <rect width="800" height="520" rx="28" fill="#eef3ef"/>
+  <rect x="95" y="58" width="610" height="404" rx="22" fill="#dfe7e1"/>
+  <rect x="238" y="104" width="324" height="312" rx="20" fill="#fff" stroke="#bcc9bf" stroke-width="8"/>
+  <rect x="277" y="135" width="246" height="52" rx="8" fill="#164a35"/>
+  <text x="400" y="170" fill="#fff" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">CIRCUIT PROTECTION</text>
+  <rect x="296" y="211" width="208" height="172" rx="14" fill="#f3f5f2" stroke="#c8d1ca" stroke-width="6"/>
+  <rect x="320" y="229" width="160" height="34" rx="6" fill="#fff" stroke="#b7c2ba" stroke-width="4"/>
+  <rect x="370" y="273" width="62" height="72" rx="9" fill="#26352c"/>
+  <rect x="386" y="284" width="30" height="42" rx="7" fill="#e88739"/>
+  <circle cx="349" cy="359" r="8" fill="#164a35"/>
+  <circle cx="451" cy="359" r="8" fill="#164a35"/>
+  <path d="M296 211h-26v172h26M504 211h26v172h-26" fill="none" stroke="#164a35" stroke-width="10"/>
+</svg>
