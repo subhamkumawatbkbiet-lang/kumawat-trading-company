@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View electrical product details at Kumawat Trading Company, Chirawa.">
+  <meta name="theme-color" content="#151718">
+  <title>Product details | Kumawat Trading Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root{--ink:#17241d;--muted:#647168;--green:#164a35;--green-light:#256548;--orange:#e88739;--paper:#f5f4ef;--line:#e5e5dc;--white:#fff;--shadow:0 16px 45px rgba(27,44,34,.09)}
+    *,*::before,*::after{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;object-fit:cover}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",sans-serif;font-weight:700}.mark{width:54px;height:54px;display:grid;place-items:center;border-radius:8px;background:white;overflow:hidden}.mark img{width:100%;height:100%;object-fit:contain}.back{color:var(--green);font-size:.87rem;font-weight:700}.hero{padding:28px 0;background:var(--paper)}.crumb{color:var(--muted);font-size:.82rem}.crumb a{color:var(--green);font-weight:700}.section{padding:42px 0 80px}.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:start}.product-image{height:390px;overflow:hidden;border-radius:16px;background:white}.eyebrow{color:var(--green-light);font-size:.73rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.detail-copy h1{margin:8px 0 12px;font:700 clamp(2rem,4vw,3rem)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.04em}.detail-copy p,.detail-list{color:var(--muted);line-height:1.7}.detail-list{padding-left:20px}.ask{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:12px 16px;border-radius:8px;background:var(--green);color:white;font-size:.85rem;font-weight:700}.ask:hover{background:var(--green-light)}.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:28px}.related-card{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:white}.related-image{height:145px}.related-copy{padding:13px}.related-copy h2{margin:0 0 6px;font:700 1rem "Space Grotesk",sans-serif}.related-copy p{margin:0;color:var(--muted);font-size:.82rem;line-height:1.5}.empty{padding:35px;border:1px solid var(--line);border-radius:14px;color:var(--muted)}.footer{padding:22px 0;background:#14251c;color:#c5cec7;font-size:.77rem}.footer-inner{display:flex;justify-content:space-between;gap:15px}
+    .mark img{animation:logo-symbol-pulse 2.8s ease-in-out infinite;transform-origin:50% 58%}@keyframes logo-symbol-pulse{0%,100%{transform:scale(1);filter:none}50%{transform:scale(.94);filter:drop-shadow(0 2px 3px rgba(211,173,105,.32))}}.hero{padding:28px 0;background:var(--paper)}.crumb{color:var(--muted);font-size:.82rem}.crumb a{color:var(--green);font-weight:700}.section{padding:42px 0 80px}.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:start}.product-image{height:390px;overflow:hidden;border-radius:16px;background:white}.eyebrow{color:var(--green-light);font-size:.73rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.detail-copy h1{margin:8px 0 12px;font:700 clamp(2rem,4vw,3rem)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.04em}.detail-copy p,.detail-list{color:var(--muted);line-height:1.7}.detail-list{padding-left:20px}.ask{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:12px 16px;border-radius:8px;background:var(--green);color:white;font-size:.85rem;font-weight:700}.ask:hover{background:var(--green-light)}.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:28px}.related-card{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:white}.related-image{height:145px}.related-copy{padding:13px}.related-copy h2{margin:0 0 6px;font:700 1rem "Space Grotesk",sans-serif}.related-copy p{margin:0;color:var(--muted);font-size:.82rem;line-height:1.5}.empty{padding:35px;border:1px solid var(--line);border-radius:14px;color:var(--muted)}.footer{padding:22px 0;background:#14251c;color:#c5cec7;font-size:.77rem}.footer-inner{display:flex;justify-content:space-between;gap:15px}
+    .detail-layout{max-width:760px;gap:26px}
+    .detail-layout .product-image{width:min(100%,220px);height:auto;margin:0}
+    .detail-layout .product-image.mcb-image{width:220px;height:220px}
+    .detail-layout .product-image.switches-image{width:220px;height:275px}
+    .detail-layout .product-image.lights-image{width:220px;height:220px}
+    .detail-layout .product-image.jaquar-basin-image{width:min(100%,340px);height:auto;aspect-ratio:57/47}
+    .detail-layout .product-image.jaquar-shower-image{width:185px;height:360px}
+    .detail-layout .product-image.parryware-shower-image{width:185px;height:360px}
+    .product-image img,.related-image img{object-fit:contain;padding:10px;transform:scale(1.08)}
+    .product-image.jaquar-basin-image img{padding:0;transform:none}
+    .product-image.jaquar-shower-image img{padding:0;transform:none}
+    .product-image.parryware-shower-image img{padding:0;transform:none}
+    @media(max-width:700px){.detail-layout{grid-template-columns:1fr;gap:20px}.product-image{height:260px}.section{padding-top:28px}}
+  </style>
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><img src="assets/kumawat-logo.png" alt=""></span><span>Kumawat Trading Co.</span></a>
+    <a class="back" id="backLink" href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to products</a>
+  </header>
+  <main id="page"></main>
+  <footer class="footer"><div class="wrap footer-inner"><span>Kumawat Trading Company · Chirawa, Rajasthan</span><a href="tel:+917023890296">Call +91 70238 90296</a></div></footer>
+  <script src="catalog.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const categoryKey = params.get("category");
+    const brandId = params.get("brand");
+    const itemName = params.get("item");
+    const catalogCategory = window.storeCatalog[categoryKey];
+    const brand = catalogCategory && catalogCategory.brands.find((entry) => entry.id === brandId);
+    const product = brand && brand.products.find((entry) => entry.name === itemName);
+    const page = document.getElementById("page");
+
+    if (!catalogCategory || !brand || !product) {
+      document.title = "Product not found | Kumawat Trading Co.";
+      page.innerHTML = '<section class="section wrap"><div class="empty"><h1>Product not found</h1><p>Please return to the product list and choose an item.</p><a class="back" href="index.html">Back to store</a></div></section>';
+    } else {
+      document.title = `${product.name} | ${brand.name} | Kumawat Trading Co.`;
+      document.getElementById("backLink").href = `brand.html?category=${encodeURIComponent(categoryKey)}&brand=${encodeURIComponent(brandId)}`;
+      const image = product.image || window.electricalProductImage(product.name);
+      const message = `Namaste, ${brand.name} ${product.name} ki availability batayein.`;
+      const whatsapp = `https://wa.me/917023890296?text=${encodeURIComponent(message)}`;
+      const details = product.details || ["Please contact the shop to confirm product specifications and availability."];
+      const detailList = details.map((detail) => `<li>${detail}</li>`).join("");
+      const relatedItems = (product.relatedItems || []).map((item) => `
+        <article class="related-card">
+          <div class="related-image"><img src="${item.image || window.electricalProductImage(item.name)}" alt="${item.name}" loading="lazy"></div>
+          <div class="related-copy"><h2>${item.name}</h2><p>${item.description}</p></div>
+        </article>`).join("");
+      page.innerHTML = `
+        <section class="hero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / <a href="category.html?category=${encodeURIComponent(categoryKey)}">${catalogCategory.name}</a> / <a href="brand.html?category=${encodeURIComponent(categoryKey)}&amp;brand=${encodeURIComponent(brandId)}">${brand.name}</a> / ${product.name}</div></div></section>
+        <section class="section wrap">
+          <div class="detail-layout">
+            <div class="product-image ${product.name === "MCB" ? "mcb-image" : product.name === "Switches & Sockets" ? "switches-image" : product.name === "Lights" ? "lights-image" : brandId === "jaquar" && product.name === "Basin mixer" ? "jaquar-basin-image" : brandId === "jaquar" && product.name === "Shower set" ? "jaquar-shower-image" : brandId === "parryware" && product.name === "Shower set" ? "parryware-shower-image" : ""}"><img src="${image}" alt="${brand.name} ${product.name}"></div>
+            <div class="detail-copy"><span class="eyebrow">${brand.name}</span><h1>${product.name}</h1><p>Product details from the catalogue. Prices are not shown.</p><ul class="detail-list">${detailList}</ul><a class="ask" href="${whatsapp}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ask for availability</a></div>
+          </div>
+          ${relatedItems ? `<div class="related">${relatedItems}</div>` : ""}
+        </section>`;
+    }
+  </script>
+</body>
+</html>

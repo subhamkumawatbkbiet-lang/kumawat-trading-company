@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#151718">
+  <meta name="description" content="Shop quality paints, plumbing, electrical and bathroom supplies at Kumawat Trading Company, Chirawa.">
+  <title>Kumawat Trading Co. — Build It Better</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --ink: #17241d;
+      --muted: #647168;
+      --green: #164a35;
+      --green-light: #256548;
+      --orange: #e88739;
+      --paper: #f5f4ef;
+      --line: #e5e5dc;
+      --white: #fff;
+      --radius: 18px;
+      --shadow: 0 16px 45px rgba(27, 44, 34, .09);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body { margin: 0; color: var(--ink); background: var(--white); font-family: "DM Sans", sans-serif; }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .announcement { background: var(--green); color: #fff; font-size: .79rem; }
+    .announcement-inner { min-height: 37px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .announcement p { margin: 0; color: rgba(255,255,255,.82); }
+    .announcement a { color: #fff; font-weight: 700; }
+    .navbar { position: sticky; z-index: 20; top: 0; background: rgba(255,255,255,.94); border-bottom: 1px solid rgba(23,36,29,.08); backdrop-filter: blur(14px); }
+    .nav-inner { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 0 auto; }
+    .brand-mark { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 8px; background: #fff; overflow: hidden; }
+    .brand-mark img { width: 100%; height: 100%; object-fit: contain; }
+    .brand-mark img { animation: logo-symbol-pulse 2.8s ease-in-out infinite; transform-origin: 50% 58%; }
+    @keyframes logo-symbol-pulse {
+      0%, 100% { transform: scale(1); filter: none; }
+      50% { transform: scale(.94); filter: drop-shadow(0 2px 3px rgba(211, 173, 105, .32)); }
+    }
+    .brand-name { display: block; font-family: "Space Grotesk", sans-serif; font-size: 1.02rem; font-weight: 700; letter-spacing: -.04em; }
+    .brand-sub { display: block; margin-top: 1px; color: var(--muted); font-size: .65rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 29px; }
+    .nav-links a { color: #4f5c53; font-size: .88rem; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover { color: var(--green-light); }
+    .nav-actions { display: flex; align-items: center; gap: 11px; }
+    .nav-phone { color: var(--ink); font-size: .84rem; font-weight: 700; white-space: nowrap; }
+    .button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 19px; border: 0; border-radius: 9px; background: var(--green); color: #fff; font-size: .86rem; font-weight: 700; transition: background .2s, transform .2s; cursor: pointer; }
+    .button:hover { background: var(--green-light); transform: translateY(-2px); }
+    .button-orange { background: var(--orange); color: var(--ink); }
+    .button-orange:hover { background: #f09a50; }
+    .menu-button { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font-size: 1.1rem; cursor: pointer; }
+
+    .hero { position: relative; overflow: hidden; padding: 73px 0 78px; background: var(--paper); }
+    .hero::before { position: absolute; top: -290px; right: -120px; width: 690px; height: 690px; border: 1px solid rgba(22,74,53,.1); border-radius: 50%; content: ""; }
+    .hero::after { position: absolute; top: -210px; right: -35px; width: 520px; height: 520px; border: 1px solid rgba(22,74,53,.1); border-radius: 50%; content: ""; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr .92fr; align-items: center; gap: 64px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--green-light); font-size: .73rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow::before { width: 23px; height: 2px; background: var(--orange); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
+    .hero h1 { max-width: 620px; margin: 20px 0 19px; font-size: clamp(3.35rem, 6.4vw, 6.1rem); line-height: .99; letter-spacing: -.075em; }
+    .hero h1 span { color: var(--green-light); }
+    .hero-copy > p { max-width: 480px; margin-bottom: 27px; color: var(--muted); font-size: 1.04rem; line-height: 1.75; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button-outline { border: 1px solid #d5dbd3; background: transparent; color: var(--ink); }
+    .button-outline:hover { border-color: var(--green); background: #fff; color: var(--green); }
+    .hero-notes { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 30px; color: #506056; font-size: .8rem; font-weight: 600; }
+    .hero-notes i { margin-right: 6px; color: var(--green-light); }
+    .hero-visual { position: relative; min-height: 420px; }
+    .hero-photo { position: absolute; inset: 0 32px 18px 0; overflow: hidden; border-radius: 210px 210px 24px 24px; background: #c9c4b8; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; transition: opacity .45s ease; }
+    .hero-photo img.is-changing { opacity: .25; }
+    .hero-photo::after { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(15,35,25,.48)); content: ""; }
+    .hero-caption { position: absolute; z-index: 1; right: 58px; bottom: 45px; left: 28px; color: #fff; }
+    .hero-caption span { display: block; margin-bottom: 6px; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .hero-caption strong { font-family: "Space Grotesk", sans-serif; font-size: 1.45rem; }
+    .hero-dots { position: absolute; z-index: 2; right: 24px; bottom: 20px; display: flex; gap: 7px; }
+    .hero-dot { width: 9px; height: 9px; padding: 0; border: 1px solid #fff; border-radius: 50%; background: transparent; cursor: pointer; }
+    .hero-dot[aria-pressed="true"] { width: 23px; border-radius: 8px; background: #fff; }
+    .hero-dot:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+    .hero-sticker { position: absolute; top: 34px; right: 0; width: 104px; height: 104px; display: grid; place-content: center; border: 7px solid var(--paper); border-radius: 50%; background: var(--orange); color: var(--ink); text-align: center; transform: rotate(9deg); }
+    .hero-sticker strong { font-family: "Space Grotesk", sans-serif; font-size: 1.2rem; }
+    .hero-sticker span { max-width: 60px; margin: 3px auto 0; font-size: .58rem; font-weight: 800; line-height: 1.25; text-transform: uppercase; }
+    .quick-facts { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 65px; border: 1px solid #e6e5dc; border-radius: 13px; background: rgba(255,255,255,.74); }
+    .fact { display: flex; align-items: center; gap: 12px; padding: 18px 20px; }
+    .fact + .fact { border-left: 1px solid var(--line); }
+    .fact i { color: var(--green-light); font-size: 1.1rem; }
+    .fact strong, .fact span { display: block; }
+    .fact strong { font-size: .8rem; }
+    .fact span { margin-top: 3px; color: var(--muted); font-size: .71rem; }
+
+    .section { padding: 92px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 30px; }
+    .section-head h2 { margin: 10px 0 0; font-size: clamp(2.1rem, 4vw, 3.35rem); line-height: 1.06; letter-spacing: -.065em; }
+    .section-head > p { max-width: 380px; margin: 0 0 5px; color: var(--muted); font-size: .9rem; line-height: 1.7; }
+    .categories { display: grid; grid-template-columns: repeat(6, 1fr); gap: 13px; }
+    .category { min-height: 138px; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; transition: transform .2s, box-shadow .2s, border-color .2s; }
+    .category:hover { transform: translateY(-4px); border-color: #b7c8bc; box-shadow: var(--shadow); }
+    .category-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 12px; background: #edf3ee; color: var(--green); font-size: 1.1rem; }
+    .category strong { font-size: .83rem; }
+    .category small { display: block; margin-top: 4px; color: var(--muted); font-size: .69rem; }
+
+    .products-section { background: #fbfbf8; }
+    .product-tools { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 25px 0; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter { min-height: 37px; padding: 0 14px; border: 1px solid var(--line); border-radius: 30px; background: #fff; color: #566259; font-size: .77rem; font-weight: 700; cursor: pointer; transition: .2s; }
+    .filter:hover, .filter.active { border-color: var(--green); background: var(--green); color: #fff; }
+    .search { position: relative; width: min(260px, 100%); flex: 0 0 auto; }
+    .search i { position: absolute; top: 50%; left: 14px; color: #738077; transform: translateY(-50%); }
+    .search input { width: 100%; height: 42px; padding: 0 14px 0 39px; border: 1px solid var(--line); border-radius: 9px; outline: 0; background: #fff; font-size: .8rem; }
+    .search input:focus { border-color: var(--green-light); box-shadow: 0 0 0 3px rgba(37,101,72,.1); }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .product-card { overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: #fff; transition: transform .2s, box-shadow .2s; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .product-card[hidden] { display: none; }
+    .product-image { position: relative; height: 215px; overflow: hidden; background: #e8e9e3; }
+    .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+    .product-card:hover .product-image img { transform: scale(1.045); }
+    .product-tag { position: absolute; top: 13px; left: 13px; padding: 6px 10px; border-radius: 30px; background: rgba(255,255,255,.93); color: var(--green); font-size: .65rem; font-weight: 800; }
+    .product-info { padding: 18px; }
+    .product-category { color: var(--green-light); font-size: .67rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .product-info h3 { margin: 7px 0; font-size: 1.1rem; letter-spacing: -.035em; }
+    .product-info p { min-height: 42px; margin-bottom: 16px; color: var(--muted); font-size: .78rem; line-height: 1.6; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 13px; border-top: 1px solid #efefe9; }
+    .price-note { color: #68746b; font-size: .73rem; font-weight: 600; }
+    .product-ask { display: inline-flex; align-items: center; gap: 7px; color: var(--green); font-size: .77rem; font-weight: 800; }
+    .product-ask:hover { color: var(--orange); }
+    .no-results { display: none; grid-column: 1/-1; padding: 40px; border: 1px dashed #cbd4cc; border-radius: 14px; color: var(--muted); text-align: center; }
+
+    .promise { padding: 20px 0; background: var(--green); color: #fff; }
+    .promise-inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .promise-copy { max-width: 500px; }
+    .promise-copy span { color: #bbd4c4; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .promise-copy h2 { margin: 6px 0 0; font-size: 1.55rem; letter-spacing: -.04em; }
+    .promise-list { display: flex; flex-wrap: wrap; gap: 18px; }
+    .promise-list span { color: rgba(255,255,255,.9); font-size: .78rem; font-weight: 600; }
+    .promise-list i { margin-right: 6px; color: #f5ae6d; }
+
+    .visit-section { padding: 92px 0; }
+    .visit-card { display: grid; grid-template-columns: 1fr .92fr; overflow: hidden; border-radius: var(--radius); background: var(--paper); }
+    .visit-copy { padding: 42px; }
+    .visit-copy h2 { margin: 12px 0; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.06; letter-spacing: -.06em; }
+    .visit-copy > p { max-width: 420px; margin-bottom: 25px; color: var(--muted); font-size: .9rem; line-height: 1.75; }
+    .visit-details { display: grid; gap: 16px; margin-bottom: 25px; }
+    .visit-detail { display: flex; align-items: flex-start; gap: 12px; font-size: .83rem; line-height: 1.5; }
+    .visit-detail i { width: 18px; margin-top: 2px; color: var(--green-light); text-align: center; }
+    .visit-detail strong { display: block; margin-bottom: 2px; }
+    .visit-map { min-height: 430px; background: #e1e4dc; }
+    .visit-map iframe { display: block; width: 100%; height: 100%; min-height: 430px; border: 0; }
+
+    .footer { padding: 54px 0 22px; background: #14251c; color: rgba(255,255,255,.72); }
+    .footer-top { display: flex; justify-content: space-between; gap: 36px; padding-bottom: 34px; }
+    .footer .brand-name { color: #fff; }
+    .footer .brand-sub { color: #b6c4b9; }
+    .footer-about { max-width: 360px; }
+    .footer-about p { margin: 17px 0 0; color: #a5b1a8; font-size: .83rem; line-height: 1.7; }
+    .footer-links { display: flex; gap: 64px; }
+    .footer-links h3 { margin: 4px 0 14px; color: #fff; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+    .footer-links a { display: block; margin: 10px 0; color: #a5b1a8; font-size: .8rem; }
+    .footer-links a:hover { color: #fff; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 12px; padding-top: 19px; border-top: 1px solid rgba(255,255,255,.12); color: #a5b1a8; font-size: .72rem; }
+    .whatsapp-float { position: fixed; z-index: 15; right: 22px; bottom: 22px; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; background: #20bd68; color: #fff; box-shadow: 0 7px 22px rgba(18,107,59,.28); font-size: 1.55rem; transition: transform .2s; }
+    .whatsapp-float:hover { transform: translateY(-3px) scale(1.04); }
+
+    @media (max-width: 920px) {
+      .nav-links { gap: 17px; }
+      .nav-phone { display: none; }
+      .hero-grid { gap: 35px; }
+      .hero-visual { min-height: 370px; }
+      .categories { grid-template-columns: repeat(3, 1fr); }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .fact { padding: 15px 12px; }
+      .visit-copy { padding: 32px; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 36px, 540px); }
+      .announcement-inner { justify-content: center; min-height: 34px; }
+      .announcement-inner p:last-child { display: none; }
+      .nav-inner { height: 68px; }
+      .nav-links { position: fixed; inset: 102px 0 auto; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 20px 20px; border-bottom: 1px solid var(--line); background: #fff; box-shadow: 0 15px 25px rgba(18,35,25,.08); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 14px 6px; border-bottom: 1px solid #f0f0eb; }
+      .nav-actions .button { min-height: 41px; padding: 0 12px; font-size: .76rem; }
+      .menu-button { display: inline-grid; place-items: center; }
+      .hero { padding: 52px 0 40px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .hero h1 { max-width: 500px; font-size: clamp(3.4rem, 15vw, 5rem); }
+      .hero-copy > p { font-size: .94rem; }
+      .hero-notes { gap: 13px; font-size: .73rem; }
+      .hero-visual { min-height: 330px; }
+      .hero-photo { inset: 0 22px 10px 0; border-radius: 170px 170px 20px 20px; }
+      .hero-sticker { top: 22px; width: 88px; height: 88px; border-width: 5px; }
+      .hero-sticker strong { font-size: 1.05rem; }
+      .hero-sticker span { font-size: .52rem; }
+      .hero-caption { right: 30px; bottom: 31px; left: 22px; }
+      .hero-caption strong { font-size: 1.2rem; }
+      .quick-facts { grid-template-columns: 1fr 1fr; margin-top: 33px; }
+      .fact { padding: 15px 13px; }
+      .fact:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
+      .fact:nth-child(4) { border-top: 1px solid var(--line); }
+      .section, .visit-section { padding: 66px 0; }
+      .section-head { display: block; margin-bottom: 22px; }
+      .section-head > p { margin-top: 12px; }
+      .categories { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .category { min-height: 120px; padding: 14px; }
+      .product-tools { align-items: stretch; flex-direction: column-reverse; }
+      .search { width: 100%; }
+      .filters { gap: 7px; }
+      .filter { padding: 0 11px; font-size: .72rem; }
+      .product-grid { gap: 11px; }
+      .product-image { height: 145px; }
+      .product-info { padding: 13px; }
+      .product-info h3 { font-size: .96rem; }
+      .product-info p { min-height: 55px; font-size: .72rem; }
+      .product-bottom { align-items: flex-start; flex-direction: column; }
+      .promise-inner { align-items: flex-start; flex-direction: column; }
+      .promise-copy h2 { font-size: 1.35rem; }
+      .promise-list { gap: 10px 16px; }
+      .visit-card { grid-template-columns: 1fr; }
+      .visit-copy { padding: 27px 22px; }
+      .visit-map, .visit-map iframe { min-height: 300px; }
+      .footer-top { flex-direction: column; }
+      .footer-links { justify-content: space-between; gap: 20px; }
+      .footer-bottom { flex-direction: column; }
+    }
+    @media (max-width: 370px) {
+      .brand-name { font-size: .82rem; }
+      .brand-sub { display: none; }
+      .brand-mark { width: 38px; height: 38px; }
+      .nav-inner { gap: 9px; }
+      .nav-actions { gap: 6px; }
+      .nav-actions > .button { display: none; }
+      .nav-actions .button { padding: 0 9px; }
+      .product-grid { grid-template-columns: 1fr; }
+      .product-image { height: 205px; }
+      .product-info p { min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <div class="announcement">
+    <div class="wrap announcement-inner">
+      <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Chirawa ka apna trusted hardware store</p>
+      <p>Need a hand? <a href="tel:+917023890296">Call +91 70238 90296</a></p>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home" aria-label="Kumawat Trading Company home">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/kumawat-logo.png" alt=""></span>
+        <span><span class="brand-name">Kumawat Trading Co.</span><span class="brand-sub">Your local hardware store</span></span>
+      </a>
+      <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#why-us">Why us</a>
+        <a href="#visit">Visit us</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-phone" href="tel:+917023890296"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 70238 90296</a>
+        <a class="button" href="#products">Explore store <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Quality hardware. Solid work.</span>
+            <h1>Build it <span>better.</span></h1>
+            <p>From the first coat of paint to the final fitting, find the right stuff for every project — all under one roof in Chirawa.</p>
+            <div class="hero-buttons">
+              <a class="button button-orange" href="#products">Find what you need <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+              <a class="button button-outline" href="https://wa.me/917023890296?text=Namaste%2C%20mujhe%20hardware%20products%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ask on WhatsApp</a>
+            </div>
+            <div class="hero-notes">
+              <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Trusted quality</span>
+              <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Helpful advice</span>
+              <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Local delivery</span>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-photo">
+              <img id="heroSlideImage" src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&amp;fit=crop&amp;w=1100&amp;q=88" alt="Paints and finishes">
+              <div class="hero-caption"><span id="heroSlideName">Asian Paints</span><strong>Saamaan sahi. Kaam solid.</strong></div>
+              <div class="hero-dots" id="heroDots" role="group" aria-label="Choose a featured brand"></div>
+            </div>
+            <div class="hero-sticker"><strong>15+</strong><span>years by your side</span></div>
+          </div>
+        </div>
+        <div class="quick-facts" aria-label="Store highlights">
+          <div class="fact"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><div><strong>All in one place</strong><span>Everyday project essentials</span></div></div>
+          <div class="fact"><i class="fa-solid fa-medal" aria-hidden="true"></i><div><strong>Trusted brands</strong><span>Quality you can count on</span></div></div>
+          <div class="fact"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><div><strong>Local delivery</strong><span>Ask us about your area</span></div></div>
+          <div class="fact"><i class="fa-solid fa-comments" aria-hidden="true"></i><div><strong>Real advice</strong><span>We help you pick right</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">One shop, many solutions</span><h2>Shop by category</h2></div>
+          <p>Big project or quick repair? Start with a category and find what you need.</p>
+        </div>
+        <div class="categories">
+          <a class="category" href="category.html?category=paints"><span class="category-icon"><i class="fa-solid fa-paint-roller" aria-hidden="true"></i></span><span><strong>Paints &amp; finishes</strong><small>Colour, care, coverage</small></span></a>
+          <a class="category" href="category.html?category=plumbing"><span class="category-icon"><i class="fa-solid fa-faucet-drip" aria-hidden="true"></i></span><span><strong>Plumbing</strong><small>Fittings that flow</small></span></a>
+          <a class="category" href="category.html?category=electrical"><span class="category-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span><span><strong>Electrical</strong><small>Safe, dependable supply</small></span></a>
+          <a class="category" href="category.html?category=bathroom"><span class="category-icon"><i class="fa-solid fa-shower" aria-hidden="true"></i></span><span><strong>Bathroom</strong><small>Finishing touches</small></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">A few customer favourites</span><h2>Ready for your next job?</h2></div>
+          <p>Looking for something specific? Search here or message us for today's availability and pricing.</p>
+        </div>
+        <div class="product-tools">
+          <div class="filters" role="group" aria-label="Filter products by category">
+            <button class="filter active" type="button" data-filter="all" aria-pressed="true">Everything</button>
+            <button class="filter" type="button" data-filter="paints" aria-pressed="false">Paints</button>
+            <button class="filter" type="button" data-filter="plumbing" aria-pressed="false">Plumbing</button>
+            <button class="filter" type="button" data-filter="electrical" aria-pressed="false">Electrical</button>
+            <button class="filter" type="button" data-filter="bathroom" aria-pressed="false">Bathroom</button>
+          </div>
+          <label class="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="productSearch" type="search" placeholder="Search products..." aria-label="Search products"></label>
+        </div>
+        <div class="product-grid" id="productGrid">
+          <article class="product-card" data-category="paints" data-name="premium wall paint weather resistant interior exterior">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&amp;fit=crop&amp;w=850&amp;q=82" alt="Fresh paint being applied to a wall" loading="lazy"><span class="product-tag">Paints</span></div>
+            <div class="product-info"><span class="product-category">Paints &amp; finishes</span><h3>Premium wall paint</h3><p>Interior and exterior options in a wide choice of shades.</p><div class="product-bottom"><span class="price-note">Ask for today's price</span><a class="product-ask" href="https://wa.me/917023890296?text=Namaste%2C%20Premium%20Wall%20Paint%20ki%20availability%20aur%20price%20batayein." target="_blank" rel="noopener noreferrer">Ask us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></div>
+          </article>
+          <article class="product-card" data-category="plumbing" data-name="chrome water tap basin sink plumbing">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&amp;fit=crop&amp;w=850&amp;q=82" alt="Modern chrome bathroom tap" loading="lazy"><span class="product-tag">Plumbing</span></div>
+            <div class="product-info"><span class="product-category">Plumbing</span><h3>Chrome water tap</h3><p>Clean, practical fittings for kitchens, basins and sinks.</p><div class="product-bottom"><span class="price-note">Ask for today's price</span><a class="product-ask" href="https://wa.me/917023890296?text=Namaste%2C%20Chrome%20Water%20Tap%20ki%20availability%20aur%20price%20batayein." target="_blank" rel="noopener noreferrer">Ask us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></div>
+          </article>
+          <article class="product-card" data-category="electrical" data-name="electrical circuit breaker mcb safety">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&amp;fit=crop&amp;w=850&amp;q=82" alt="Electrical installation and circuit breaker" loading="lazy"><span class="product-tag">Electrical</span></div>
+            <div class="product-info"><span class="product-category">Electrical</span><h3>MCB &amp; circuit protection</h3><p>Electrical essentials for safer homes and workspaces.</p><div class="product-bottom"><span class="price-note">Ask for today's price</span><a class="product-ask" href="https://wa.me/917023890296?text=Namaste%2C%20MCB%20aur%20Circuit%20Breaker%20ki%20availability%20aur%20price%20batayein." target="_blank" rel="noopener noreferrer">Ask us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></div>
+          </article>
+          <article class="product-card" data-category="bathroom" data-name="bathroom shower set fittings">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&amp;fit=crop&amp;w=850&amp;q=82" alt="Contemporary bathroom fittings" loading="lazy"><span class="product-tag">Bathroom</span></div>
+            <div class="product-info"><span class="product-category">Bathroom</span><h3>Shower &amp; bath fittings</h3><p>Give your bathroom a practical, polished finish.</p><div class="product-bottom"><span class="price-note">Ask for today's price</span><a class="product-ask" href="https://wa.me/917023890296?text=Namaste%2C%20Bathroom%20Fittings%20ki%20availability%20aur%20price%20batayein." target="_blank" rel="noopener noreferrer">Ask us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></div>
+          </article>
+          <p class="no-results" id="noResults">No matching products yet. <a href="https://wa.me/917023890296" target="_blank" rel="noopener noreferrer">Ask us directly on WhatsApp.</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="promise" id="why-us">
+      <div class="wrap promise-inner">
+        <div class="promise-copy"><span>More than just a hardware shop</span><h2>Good people. Good products. Good work.</h2></div>
+        <div class="promise-list">
+          <span><i class="fa-solid fa-check" aria-hidden="true"></i> Friendly, practical advice</span>
+          <span><i class="fa-solid fa-check" aria-hidden="true"></i> Quality you can trust</span>
+          <span><i class="fa-solid fa-check" aria-hidden="true"></i> Serving Chirawa &amp; nearby</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit-section" id="visit">
+      <div class="wrap visit-card">
+        <div class="visit-copy">
+          <span class="eyebrow">Come say hello</span>
+          <h2>Right here in Chirawa.</h2>
+          <p>Drop by the store, give us a call, or send a quick message. We'll help you find the right fit for your project.</p>
+          <div class="visit-details">
+            <div class="visit-detail"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><div><strong>Find our store</strong>Surajgarh Bypass Road, Chirawa,<br>Rajasthan 333026, India</div></div>
+            <div class="visit-detail"><i class="fa-solid fa-phone" aria-hidden="true"></i><div><strong>Call the shop</strong><a href="tel:+917023890296">+91 70238 90296</a> &nbsp;·&nbsp; <a href="tel:+917340323800">+91 73403 23800</a></div></div>
+            <div class="visit-detail"><i class="fa-regular fa-clock" aria-hidden="true"></i><div><strong>We're open</strong>Mon–Sat: 8am–8pm &nbsp;·&nbsp; Sun: 10am–4pm</div></div>
+          </div>
+          <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Kumawat+Trading+Company+Chirawa" target="_blank" rel="noopener noreferrer">Get directions <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </div>
+        <div class="visit-map"><iframe title="Map showing Kumawat Trading Company in Chirawa" src="https://www.google.com/maps?q=Kumawat+Trading+Company%2C+Surajgarh+Bypass+Road%2C+Chirawa%2C+Rajasthan+333026&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-about">
+          <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><img src="assets/kumawat-logo.png" alt=""></span><span><span class="brand-name">Kumawat Trading Co.</span><span class="brand-sub">Your local hardware store</span></span></a>
+          <p>Your local stop for trusted hardware, quality products and advice. Proudly serving Chirawa and nearby communities.</p>
+        </div>
+        <div class="footer-links">
+          <div><h3>Explore</h3><a href="#categories">Categories</a><a href="#products">Products</a><a href="#why-us">Why choose us</a></div>
+          <div><h3>Get in touch</h3><a href="tel:+917023890296">+91 70238 90296</a><a href="tel:+917340323800">+91 73403 23800</a><a href="#visit">Surajgarh Bypass Road</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> Kumawat Trading Company, Chirawa.</span><span>Built for your next big idea.</span></div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/917023890296?text=Namaste%2C%20mujhe%20hardware%20products%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kumawat Trading Company on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const mainNav = document.getElementById("mainNav");
+    const searchInput = document.getElementById("productSearch");
+    const filters = [...document.querySelectorAll(".filter")];
+    const productCards = [...document.querySelectorAll(".product-card")];
+    const noResults = document.getElementById("noResults");
+    let activeCategory = "all";
+
+    function updateProducts() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+      productCards.forEach((card) => {
+        const categoryMatches = activeCategory === "all" || card.dataset.category === activeCategory;
+        const searchMatches = !query || `${card.dataset.name} ${card.textContent}`.toLowerCase().includes(query);
+        const visible = categoryMatches && searchMatches;
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+      noResults.style.display = visibleCount ? "none" : "block";
+    }
+
+    filters.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.filter;
+        filters.forEach((filter) => {
+          const selected = filter === button;
+          filter.classList.toggle("active", selected);
+          filter.setAttribute("aria-pressed", String(selected));
+        });
+        updateProducts();
+      });
+    });
+
+    document.querySelectorAll("[data-category-link]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const category = link.dataset.categoryLink;
+        const filter = filters.find((button) => button.dataset.filter === category);
+        if (filter) filter.click();
+      });
+    });
+
+    searchInput.addEventListener("input", updateProducts);
+    menuButton.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+      menuButton.innerHTML = `<i class="fa-solid ${isOpen ? "fa-xmark" : "fa-bars"}" aria-hidden="true"></i>`;
+    });
+    mainNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open menu");
+        menuButton.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+      });
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const revealElements = [
+      ...document.querySelectorAll(".hero-copy"),
+      ...document.querySelectorAll(".hero-visual"),
+      ...document.querySelectorAll(".quick-facts"),
+      ...document.querySelectorAll(".section-head"),
+      ...document.querySelectorAll(".category"),
+      ...document.querySelectorAll(".product-card"),
+      ...document.querySelectorAll(".promise-inner"),
+      ...document.querySelectorAll(".visit-card"),
+      ...document.querySelectorAll(".footer")
+    ];
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("reveal-ready");
+
+      revealElements.forEach((element, index) => {
+        element.classList.add("reveal-bottom");
+        if (element.classList.contains("category") || element.classList.contains("product-card")) {
+          const siblings = [...element.parentElement.children].filter((item) => item.classList.contains(element.classList[0]));
+          const siblingIndex = siblings.indexOf(element);
+          element.style.setProperty("--reveal-delay", `${Math.max(0, siblingIndex) * 90}ms`);
+        } else {
+          element.style.setProperty("--reveal-delay", `${Math.min(index % 4, 3) * 70}ms`);
+        }
+      });
+
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px"
+      });
+
+      revealElements.forEach((element) => revealObserver.observe(element));
+    }
+
+    const heroSlides = [
+      { name: "Asian Paints", alt: "Asian Paints paint and finishes", image: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1100&q=88" },
+      { name: "Astral", alt: "Astral plumbing pipes and fittings", image: "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=1100&q=88" },
+      { name: "Finolex", alt: "Finolex plumbing pipes and fittings", image: "assets/plumbing/finolex-brand.jpeg" },
+      { name: "Havells", alt: "Havells electrical products", image: "assets/electrical/havells-mcb.jpg" },
+      { name: "Wonder", alt: "Wonder electrical switches", image: "assets/electrical/wonder-electrical-switches.jpeg" },
+      { name: "Lauritz Knudsen", alt: "Lauritz Knudsen electrical products", image: "assets/electrical/lauritz-knudsen-switches-sockets.jpeg" },
+    ];
+    const heroImage = document.getElementById("heroSlideImage");
+    const heroSlideName = document.getElementById("heroSlideName");
+    const heroDotsContainer = document.getElementById("heroDots");
+    const heroDots = heroSlides.map((slide, index) => {
+      const dot = document.createElement("button");
+      dot.className = "hero-dot";
+      dot.type = "button";
+      dot.dataset.slide = String(index);
+      dot.setAttribute("aria-label", `Show ${slide.name}`);
+      dot.setAttribute("aria-pressed", String(index === 0));
+      heroDotsContainer.appendChild(dot);
+      return dot;
+    });
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let activeSlide = 0;
+    let slideTimer;
+    let slidePaused = false;
+
+    function showHeroSlide(index) {
+      activeSlide = index;
+      const slide = heroSlides[index];
+      heroDots.forEach((dot, dotIndex) => {
+        dot.setAttribute("aria-pressed", String(dotIndex === index));
+      });
+      heroSlideName.textContent = slide.name;
+      if (heroImage.getAttribute("src") === slide.image) return;
+      heroImage.classList.add("is-changing");
+      const nextImage = new Image();
+      nextImage.onload = () => {
+        heroImage.src = slide.image;
+        heroImage.alt = slide.alt;
+        heroImage.classList.remove("is-changing");
+      };
+      nextImage.onerror = () => {
+        heroImage.classList.remove("is-changing");
+      };
+      nextImage.src = slide.image;
+    }
+
+    function stopHeroSlideshow() {
+      window.clearInterval(slideTimer);
+    }
+
+    function startHeroSlideshow() {
+      stopHeroSlideshow();
+      if (slidePaused || reducedMotion.matches) return;
+      slideTimer = window.setInterval(() => {
+        showHeroSlide((activeSlide + 1) % heroSlides.length);
+      }, 5000);
+    }
+
+    heroDots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        showHeroSlide(Number(dot.dataset.slide));
+        startHeroSlideshow();
+      });
+    });
+    const heroPhoto = document.querySelector(".hero-photo");
+    heroPhoto.addEventListener("mouseenter", () => {
+      slidePaused = true;
+      stopHeroSlideshow();
+    });
+    heroPhoto.addEventListener("mouseleave", () => {
+      slidePaused = false;
+      startHeroSlideshow();
+    });
+    heroPhoto.addEventListener("focusin", () => {
+      slidePaused = true;
+      stopHeroSlideshow();
+    });
+    heroPhoto.addEventListener("focusout", () => {
+      slidePaused = false;
+      startHeroSlideshow();
+    });
+    reducedMotion.addEventListener("change", startHeroSlideshow);
+    startHeroSlideshow();
+  </script>
+</body>
+</html>
